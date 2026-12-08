@@ -29,7 +29,7 @@ class Region(SQLModel, table=True):
     name: str = Field(max_length=100, unique=True)
     code: str = Field(max_length=2, unique=True)
 
-    rivers: list["River"] = Relationship(back_populates="regions", link_model=RiverRegionLink)
+    rivers: list[River] = Relationship(back_populates="regions", link_model=RiverRegionLink)
 
 
 class River(SQLModel, table=True):
@@ -46,7 +46,7 @@ class River(SQLModel, table=True):
     flood_level_cm: float
     current_level_cm: float = 0.0
 
-    stations: list["Station"] = Relationship(back_populates="river")
+    stations: list[Station] = Relationship(back_populates="river")
     regions: list[Region] = Relationship(back_populates="rivers", link_model=RiverRegionLink)
 
 
@@ -65,7 +65,7 @@ class Station(SQLModel, table=True):
     river_id: int = Field(foreign_key="river.id")
 
     river: River | None = Relationship(back_populates="stations")
-    measurements: list["Measurement"] = Relationship(back_populates="station")
+    measurements: list[Measurement] = Relationship(back_populates="station")
 
 
 class Measurement(SQLModel, table=True):

@@ -40,7 +40,7 @@ class RiverIn(BaseModel):
         return check(RIVER_NAME_RE, value, "назва: лише літери, пробіл, дефіс, апостроф (2–100)")
 
     @model_validator(mode="after")
-    def source_above_mouth(self) -> "RiverIn":
+    def source_above_mouth(self) -> RiverIn:
         # Інваріант I3 з ЛР6: річка тече вниз
         if self.source_elevation_m <= self.mouth_elevation_m:
             raise ValueError("висота витоку має бути більшою за висоту гирла")
