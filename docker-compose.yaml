@@ -10,5 +10,21 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql
 
+  # RAG-агент (ЛР8). Запуск: docker compose run --rm agent "питання"
+  agent:
+    build: .
+    profiles: ["agent"]
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL: ${OPENROUTER_MODEL:-openrouter/free}
+    volumes:
+      - ./src:/app/src
+      - ./knowledge:/app/knowledge
+    stdin_open: true
+    tty: true
+
 volumes:
   pgdata:
